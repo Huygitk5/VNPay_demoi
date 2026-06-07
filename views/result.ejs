@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả thanh toán</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; padding: 50px; }
+        .container { background: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .success { color: #27ae60; text-align: center; }
+        .fail { color: #c0392b; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        td, th { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        .btn-back { display: block; text-align: center; margin-top: 20px; padding: 10px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <% if (code === '00') { %>
+            <h2 class="success">THANH TOÁN THÀNH CÔNG</h2>
+        <% } else { %>
+            <h2 class="fail">GIAO DỊCH THẤT BẠI</h2>
+        <% } %>
+
+        <table>
+            <tr><td>Mã đơn hàng (TxnRef):</td><td><b><%= data.vnp_TxnRef %></b></td></tr>
+            <tr><td>Số tiền:</td><td><b><%= data.vnp_Amount / 100 %> VND</b></td></tr>
+            <tr><td>Ngân hàng:</td><td><b><%= data.vnp_BankCode %></b></td></tr>
+            <tr><td>Mã GD VNPAY:</td><td><b><%= data.vnp_TransactionNo %></b></td></tr>
+            <tr><td>Nội dung:</td><td><b><%= data.vnp_OrderInfo %></b></td></tr>
+        </table>
+
+        <a href="/" class="btn-back">Quay lại trang chủ</a>
+    </div>
+</body>
+</html>

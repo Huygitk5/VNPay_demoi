@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán VNPAY</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding-top: 100px; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; width: 350px; }
+        .price { font-size: 24px; color: #d35400; font-weight: bold; margin: 20px 0; }
+        .btn { background: #005baa; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .btn:hover { background: #004585; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Khóa học Lập trình</h2>
+        <p>Thanh toán an toàn qua VNPAY</p>
+        <div class="price">100,000 VND</div>
+        <form action="/create_payment_url" method="POST">
+            <input type="hidden" name="amount" value="100000">
+            <button type="submit" class="btn">Thanh toán qua VNPAY</button>
+        </form>
+    </div>
+</body>
+</html>
